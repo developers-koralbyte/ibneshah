@@ -230,3 +230,5 @@ section{padding:96px 0}
   .card,.btn,.pick{transition:none}
   .card:hover,.btn:hover,.pick:hover{transform:none}
 }
+.tier .price{font-size:32px;white-space:nowrap}
+.form.card:hover,.aside-card:hover{transform:none;box-shadow:none}
