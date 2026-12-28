@@ -2,7 +2,7 @@
 :root{
   --purple:#4A4580; --purple-dark:#332F6A; --purple-mid:#6B67A8; --purple-soft:#7E7AB8;
   --paper:#F8F7FD; --lavender:#EDEAF8; --line:#E2DFF2; --ink:#1A1830; --mid:#5E5B74; --white:#fff;
-  --serif:'Playfair Display',Georgia,serif; --sans:'Inter',system-ui,-apple-system,sans-serif;
+  --serif:'Fraunces',Georgia,serif; --sans:'Manrope',system-ui,-apple-system,sans-serif;
   --r:18px;
 }
 *{box-sizing:border-box;margin:0;padding:0}
@@ -232,3 +232,9 @@ section{padding:96px 0}
 }
 .tier .price{font-size:32px;white-space:nowrap}
 .form.card:hover,.aside-card:hover{transform:none;box-shadow:none}
+/* Type refinements for Fraunces and Manrope */
+h1,h2,h3,.brand,.stat b,.result b,.tier .price,.quote blockquote,.track span{font-variation-settings:"opsz" 96,"SOFT" 30;font-weight:600}
+h1{letter-spacing:-0.025em}
+h2{letter-spacing:-0.02em}
+body{font-size:17px}
+.kicker{letter-spacing:.01em}

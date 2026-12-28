@@ -16,8 +16,8 @@ W3F_KEY = 'fadf68e3-fb60-47f9-8ebd-bc38d1a28099'
 KORAL_LENDING = 'https://www.koraladvisory.com/koral-advisory-news-malaysia-lending-fintech-compliance.html'
 e = lambda s: html.escape(s, quote=True)
 
-NAV = [('/#who', 'Who I help'), ('/fractional-cfo-malaysia', 'Fractional CFO Malaysia'), ('/lending-fintech-cfo-malaysia', 'Lending and fintech'), ('/#pricing', 'Pricing'), ('/#faq', 'FAQ')]
-PAGES_FOOT = [('/fractional-cfo-malaysia', 'Fractional CFO in Malaysia'), ('/fractional-cfo-dtc-ecommerce', 'CFO for DTC and e-commerce brands'), ('/lending-fintech-cfo-malaysia', 'CFO for lenders and fintech'), ('/southeast-asia-expansion-cfo', 'Finance for Southeast Asia expansion')]
+NAV = [('/#who', 'Who I help'), ('/fractional-cfo-canada', 'Fractional CFO Canada'), ('/lending-fintech-cfo-malaysia', 'Lending and fintech'), ('/#pricing', 'Pricing'), ('/#faq', 'FAQ')]
+PAGES_FOOT = [('/fractional-cfo-canada', 'Fractional CFO in Toronto and Canada'), ('/fractional-cfo-malaysia', 'Fractional CFO in Malaysia'), ('/fractional-cfo-dtc-ecommerce', 'CFO for DTC and e-commerce brands'), ('/lending-fintech-cfo-malaysia', 'CFO for lenders and fintech'), ('/southeast-asia-expansion-cfo', 'Finance for Southeast Asia expansion')]
 
 WA_ICON = '<svg width="28" height="28" viewBox="0 0 32 32" aria-hidden="true"><path fill="#fff" d="M16 3C9 3 3.3 8.7 3.3 15.7c0 2.5.7 4.9 2 7L3.2 29l6.5-2.1c2 1.1 4.2 1.7 6.4 1.7 7 0 12.7-5.7 12.7-12.7S23 3 16 3zm0 23.2c-2 0-4-.6-5.7-1.7l-.4-.2-3.9 1.2 1.3-3.8-.3-.4c-1.2-1.8-1.8-3.8-1.8-5.9C5.2 9.9 10 5.1 16 5.1s10.8 4.8 10.8 10.6S22 26.2 16 26.2zm5.9-7.9c-.3-.2-1.9-.9-2.2-1-.3-.1-.5-.2-.7.2-.2.3-.8 1-1 1.2-.2.2-.4.2-.7.1-.3-.2-1.4-.5-2.6-1.6-1-.9-1.6-1.9-1.8-2.3-.2-.3 0-.5.1-.7l.5-.6c.2-.2.2-.3.3-.6.1-.2 0-.4 0-.6l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6c-.2 0-.6.1-.9.4-.3.3-1.2 1.2-1.2 2.9s1.2 3.4 1.4 3.6c.2.2 2.4 3.7 5.9 5.2.8.4 1.5.6 2 .7.8.3 1.6.2 2.2.1.7-.1 1.9-.8 2.2-1.5.3-.7.3-1.4.2-1.5-.1-.2-.3-.3-.6-.4z"/></svg>'
 
@@ -52,7 +52,7 @@ def head(title, desc, path, schema, og_title=None):
 <meta name="theme-color" content="#4A4580">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/css/site.css">
 {ld}</head>
 <body>
@@ -73,10 +73,10 @@ def foot():
 <footer class="site-footer">
 <div class="wrap">
 <div class="foot-grid">
-<div><a class="brand" href="/">Ibn-e-<span>Ali</span></a><p style="margin-top:12px;max-width:340px">Fractional and interim CFO for consumer brands, lenders and gaming companies working across borders. Based in Kuala Lumpur, working with teams in North America, Europe and Southeast Asia.</p></div>
+<div><a class="brand" href="/">Ibn-e-<span>Ali</span></a><p style="margin-top:12px;max-width:340px">Fractional and interim CFO for consumer brands, lenders and gaming companies working across borders. Based in Toronto, Canada, working with teams in North America, Europe and Southeast Asia.</p></div>
 <div><h4>Services</h4>{''.join('<a href="%s">%s</a>' % (h, e(t)) for h, t in PAGES_FOOT)}</div>
 <div><h4>On this site</h4><a href="/#who">Who I help</a><a href="/#results">Results</a><a href="/#pricing">Pricing</a><a href="/#faq">FAQ</a></div>
-<div><h4>Contact</h4><a href="/contact">Book a call</a><a href="mailto:{EMAIL}">{EMAIL}</a><a href="{WA}" rel="noopener">WhatsApp</a><a href="{LINKEDIN}" rel="noopener me">LinkedIn</a></div>
+<div><h4>Contact</h4><a href="/contact">Book a call</a><a href="mailto:{EMAIL}">{EMAIL}</a><a href="tel:+16475189514">+1 647 518 9514</a><a href="{WA}" rel="noopener">WhatsApp</a><a href="{LINKEDIN}" rel="noopener me">LinkedIn</a></div>
 </div>
 <div class="foot-bottom"><span>&copy; 2026 Syed Ibn-e-Ali. All rights reserved.</span><span>CA, CPA (UK), IPA Australia</span></div>
 </div>
@@ -88,9 +88,9 @@ def foot():
 '''
 
 PERSON = {
-    '@context': 'https://schema.org', '@type': 'Person', '@id': SITE + '/#person', 'name': 'Syed Ibn-e-Ali', 'alternateName': 'Ibne Ali',
+    '@context': 'https://schema.org', '@type': 'Person', '@id': SITE + '/#person', 'telephone': '+1-647-518-9514', 'name': 'Syed Ibn-e-Ali', 'alternateName': 'Ibne Ali',
     'url': SITE + '/', 'image': SITE + '/assets/syed-photo.jpg', 'jobTitle': 'Fractional CFO', 'email': 'mailto:' + EMAIL,
-    'sameAs': [LINKEDIN], 'address': {'@type': 'PostalAddress', 'addressLocality': 'Kuala Lumpur', 'addressCountry': 'MY'},
+    'sameAs': [LINKEDIN], 'address': {'@type': 'PostalAddress', 'addressLocality': 'Toronto', 'addressRegion': 'ON', 'addressCountry': 'CA'},
     'hasCredential': ['Chartered Accountant (CA)', 'CPA (UK)', 'IPA Australia'],
     'award': 'Controller of the Year 2022, Coxociety and Digital CFO',
     'knowsAbout': ['Fractional CFO services', 'DTC and e-commerce finance', 'Lending and fintech finance', 'MFRS 9 expected credit loss', 'Multi-entity consolidation', 'Capital raising', 'Financial modelling', 'NetSuite implementation', 'Southeast Asia market entry'],
@@ -98,7 +98,7 @@ PERSON = {
 SERVICE = {
     '@context': 'https://schema.org', '@type': 'ProfessionalService', '@id': SITE + '/#service', 'name': 'Syed Ibn-e-Ali, Fractional CFO', 'url': SITE + '/',
     'image': SITE + '/assets/og-image.png', 'founder': {'@id': SITE + '/#person'}, 'priceRange': 'USD 2,500 to 9,000',
-    'address': {'@type': 'PostalAddress', 'addressLocality': 'Kuala Lumpur', 'addressCountry': 'MY'},
+    'address': {'@type': 'PostalAddress', 'addressLocality': 'Toronto', 'addressRegion': 'ON', 'addressCountry': 'CA'},
     'areaServed': ['Malaysia', 'Singapore', 'Indonesia', 'Thailand', 'Vietnam', 'Philippines', 'United States', 'Canada', 'United Kingdom'],
     'hasOfferCatalog': {'@type': 'OfferCatalog', 'name': 'Finance services', 'itemListElement': [
         {'@type': 'Offer', 'itemOffered': {'@type': 'Service', 'name': 'Fractional CFO'}, 'price': '7500', 'priceCurrency': 'USD'},
@@ -150,7 +150,7 @@ TIERS = [
 HOME_FAQ = [
     ('What does a fractional CFO do?', 'A fractional CFO leads your finance function part time. I own the numbers your board, investors and lenders rely on: reporting, forecasting, cash, fundraising and the finance team, without the cost of a full-time hire.'),
     ('How much does a fractional CFO cost?', 'My fractional CFO engagement is $7,500 a month. FP&A as a service is $4,500 a month, accounting and close starts at $2,500 a month, and a financial model build is $9,000 one time. Engagements run for a 90-day minimum, then on 30 days notice.'),
-    ('Do you work with companies outside Malaysia?', 'Yes. I am based in Kuala Lumpur and have worked with companies in the United States, Canada, Europe and six Southeast Asian countries. Most of my clients are in a different country from me.'),
+    ('Do you work with companies outside Canada?', 'Yes. I am based in Toronto and have worked with companies in the United States, Canada, Europe and six Southeast Asian countries. Most of my clients are in a different country from me.'),
     ('Which industries do you know best?', 'DTC and beauty brands, lending and fintech, gaming and creator companies, SaaS and services businesses, and groups expanding into Southeast Asia.'),
     ('Can you help us raise money?', 'Yes. I have supported more than $29M in equity and debt raises, including building the financial model, preparing the data room and handling investor diligence.'),
     ('How quickly can you start?', 'Usually within two weeks of our first call. The first two weeks are a diagnostic, so you get a written view of what needs fixing before the monthly engagement begins.'),
@@ -162,15 +162,15 @@ def home():
     tiers = ''.join(f'<div class="card tier reveal{" featured" if f else ""}">{"<span class=badge>Most chosen</span>" if f else ""}<h3>{e(n)}</h3><p class="price">{e(p)} <small>{e(per)}</small></p><ul>{"".join("<li>%s</li>" % e(x) for x in items)}</ul><a class="btn{" btn-solid" if f else ""}" href="/contact">Start with a call</a></div>' for n, p, per, items, f in TIERS)
     names = ['Poo Pourri', 'Solawave', 'GKHair', 'StyleDoubler', 'Galaxy Racer', 'Streamline Media Group', 'FAHM Technology Partners', 'Rocket Internet', 'KPMG']
     track = ''.join('<span>%s</span>' % e(n) for n in names * 2)
-    return head('Fractional CFO in Malaysia for Consumer Brands, Lenders and Gaming | Syed Ibn-e-Ali',
-                'Syed Ibn-e-Ali is a triple qualified fractional and interim CFO in Kuala Lumpur for DTC brands, lenders and gaming companies across North America, Europe and Southeast Asia. $29M+ raised.',
+    return head('Fractional CFO in Toronto for Consumer Brands, Lenders and Gaming | Syed Ibn-e-Ali',
+                'Syed Ibn-e-Ali is a triple qualified fractional and interim CFO in Toronto for DTC brands, lenders and gaming companies across North America, Europe and Southeast Asia. $29M+ raised.',
                 '/', [PERSON, SERVICE, faq_schema(HOME_FAQ), {'@context': 'https://schema.org', '@type': 'WebSite', 'name': 'Syed Ibn-e-Ali', 'url': SITE + '/'}],
                 og_title='Syed Ibn-e-Ali, Fractional CFO') + f'''
 <section class="hero">
 <div class="wrap">
 <div class="hero-grid">
 <div>
-<p class="kicker rise">Fractional and interim CFO, based in Kuala Lumpur</p>
+<p class="kicker rise">Fractional and interim CFO, based in Toronto</p>
 <h1 class="rise d1">One set of numbers you can trust, in <em>every country</em> you operate.</h1>
 <p class="lead rise d2">I am Syed Ibn-e-Ali. I build and run finance for consumer brands, lenders and gaming companies that work across borders, from the first clean close to the next raise.</p>
 <div class="hero-ctas rise d3"><a class="btn btn-solid" href="/contact">Book a 30 minute call</a><a class="btn" href="#who">See who I help</a></div>
@@ -286,10 +286,30 @@ def home():
 # ---------------- Landing pages ----------------
 LANDING = [
     {
+        'path': '/fractional-cfo-canada', 'file': 'fractional-cfo-canada.html', 'crumb': 'Fractional CFO in Toronto and Canada',
+        'title': 'Fractional CFO in Toronto and Canada | Syed Ibn-e-Ali',
+        'desc': 'Fractional and interim CFO in Toronto for Canadian and US companies. Board reporting, cash forecasting, fundraising, SR and ED claims and multi-entity finance. From $7,500 a month.',
+        'kicker': 'Fractional CFO, Toronto', 'h1': 'Fractional CFO in Toronto, for Canadian companies growing faster than their finance team.',
+        'lead': 'Senior finance leadership for Canadian and US companies, part time, at a fixed monthly fee, from a CFO who has run entities on both sides of the border.',
+        'body': [
+            ('What I take off your plate', ['Most growing companies in Canada reach a point where the bookkeeper or outside accountant keeps the ledger current, but nobody owns the numbers the board, the bank and investors rely on. Month-end runs late, the cash forecast is a guess and every investor conversation starts with a scramble.',
+                'As your fractional CFO I own that. I run the monthly reporting pack, the rolling cash forecast and board and investor reporting, and I make sure the finance team and systems are ready for the next stage.']),
+            ('Experience on both sides of the border', ['I have been CFO across five SaaS and technology entities in the US and Canada at FAHM Technology Partners, covering SR and ED claims, US and Canadian tax compliance, and revenue recognition under IFRS 15 and ASC 606. I have also run finance for consumer brands in the US, including cutting the close at Poo Pourri from 22 days to 7 and supporting a $6M raise at Solawave.']),
+            ('When it makes sense to hire one', ['You are raising equity or taking on debt and need numbers that survive diligence.', 'You operate entities in Canada and the US and consolidation takes weeks.', 'Your close takes more than ten working days.', 'You are about to hire your first controller and want the function set up properly.'], 'ul'),
+            ('What it costs', ['A fractional CFO engagement is $7,500 a month after a two-week diagnostic. Accounting and close starts at $2,500 a month and FP&A as a service is $4,500 a month. Engagements run for a 90-day minimum, then continue on 30 days notice.']),
+        ],
+        'faqs': [
+            ('How much does a fractional CFO cost in Canada?', 'My fractional CFO engagement is $7,500 a month. Accounting and close starts at $2,500 a month and FP&A as a service is $4,500 a month, a fraction of a full-time CFO salary in Toronto.'),
+            ('Do you help with SR and ED claims?', 'Yes. I have managed SR and ED claims for Canadian technology entities, working with the company and its tax advisers on the eligible spend and supporting records.'),
+            ('Do you work with US companies too?', 'Yes. I have run US entities alongside Canadian ones and work comfortably across both time zones, currencies and tax systems.'),
+        ],
+        'aside': ('Fractional CFO, from $7,500 a month', 'Starts with a two-week diagnostic. 90-day minimum, then 30 days notice.'),
+    },
+    {
         'path': '/fractional-cfo-malaysia', 'file': 'fractional-cfo-malaysia.html', 'crumb': 'Fractional CFO in Malaysia',
-        'title': 'Fractional CFO in Malaysia (Kuala Lumpur) | Syed Ibn-e-Ali',
-        'desc': 'Fractional CFO in Kuala Lumpur for growing Malaysian and international companies. Board reporting, cash forecasting, fundraising and finance teams. From $7,500 a month.',
-        'kicker': 'Fractional CFO, Kuala Lumpur', 'h1': 'Fractional CFO in Malaysia, for companies that have outgrown their bookkeeper.',
+        'title': 'Fractional CFO in Malaysia | Syed Ibn-e-Ali',
+        'desc': 'Fractional CFO for growing Malaysian and international companies. Board reporting, cash forecasting, fundraising and finance teams. From $7,500 a month.',
+        'kicker': 'Fractional CFO for Malaysia', 'h1': 'Fractional CFO in Malaysia, for companies that have outgrown their bookkeeper.',
         'lead': 'Senior finance leadership for Malaysian companies and the international groups operating here, part time, at a fixed monthly fee.',
         'body': [
             ('What a fractional CFO does for a Malaysian company', ['Most growing companies in Malaysia reach the same point. The bookkeeper or outsourced firm keeps the ledger up to date, but nobody owns the numbers the board, the bank and investors rely on. Cash surprises keep happening, the forecast lives in one person\'s head, and every fundraising conversation starts with a scramble.',
@@ -301,7 +321,7 @@ LANDING = [
         'faqs': [
             ('How much does a fractional CFO cost in Malaysia?', 'My fractional CFO engagement is $7,500 a month. Accounting and close starts at $2,500 a month and FP&A as a service is $4,500 a month. A full-time senior CFO in Kuala Lumpur usually costs several times that once salary, bonus and statutory contributions are included.'),
             ('Is a fractional CFO the same as an outsourced accountant?', 'No. An accountant keeps the books and files returns. A fractional CFO owns the financial strategy: reporting to the board, cash planning, fundraising, lender relationships and building the finance team. Many of my clients keep their accounting firm and add me on top.'),
-            ('Do you work on site in Kuala Lumpur?', 'Yes, I am based in Kuala Lumpur and can be on site for board meetings, audits and key planning sessions. Most of the weekly work happens inside your systems and meetings online.'),
+            ('Do you need to be in Kuala Lumpur to work with us?', 'No. I am based in Toronto after about a decade in Kuala Lumpur. The weekly work happens inside your systems and meetings online, and I can be in Kuala Lumpur for board meetings, audits and key planning sessions when they matter.'),
             ('Can you help with Malaysia Digital status or RP-T?', 'Yes. I advise on Malaysia Digital (MDEC) status applications and Residence Pass Talent applications, drawing on my MDEC committee role and my own RP-T.'),
         ],
         'aside': ('Fractional CFO, from $7,500 a month', 'Starts with a two-week diagnostic. 90-day minimum, then 30 days notice.'),
@@ -377,7 +397,7 @@ def landing(p):
             inner = ''.join('<p>%s</p>' % e(x) for x in paras)
         return '<h2 class="reveal">%s</h2>%s' % (e(h), inner)
     body = ''.join(block(b) for b in p['body'])
-    article = {'@context': 'https://schema.org', '@type': 'Service', 'name': p['crumb'], 'description': p['desc'], 'provider': {'@id': SITE + '/#person'}, 'areaServed': 'Malaysia' if 'malaysia' in p['path'] else 'Worldwide', 'url': SITE + p['path']}
+    article = {'@context': 'https://schema.org', '@type': 'Service', 'name': p['crumb'], 'description': p['desc'], 'provider': {'@id': SITE + '/#person'}, 'areaServed': 'Malaysia' if 'malaysia' in p['path'] else ('Canada' if 'canada' in p['path'] else 'Worldwide'), 'url': SITE + p['path']}
     a_h, a_p = p['aside']
     return head(p['title'], p['desc'], p['path'], [PERSON, article, crumbs_schema(p['crumb'], p['path']), faq_schema(p['faqs'])]) + f'''
 <section class="page-hero">
@@ -404,7 +424,7 @@ def landing(p):
 ''' + cta_block('Ready to talk it through?', 'A 30 minute call is enough to see what needs fixing first and whether I am the right fit.') + foot()
 
 def contact():
-    return head('Contact Syed Ibn-e-Ali, Fractional CFO | Book a 30 Minute Call', 'Book a 30 minute call with Syed Ibn-e-Ali, fractional and interim CFO in Kuala Lumpur. Reply within one business day.', '/contact', [PERSON, crumbs_schema('Contact', '/contact')]) + f'''
+    return head('Contact Syed Ibn-e-Ali, Fractional CFO | Book a 30 Minute Call', 'Book a 30 minute call with Syed Ibn-e-Ali, fractional and interim CFO in Toronto. Reply within one business day.', '/contact', [PERSON, crumbs_schema('Contact', '/contact')]) + f'''
 <section class="page-hero">
 <div class="wrap split">
 <div>
@@ -424,7 +444,7 @@ def contact():
 <div class="full"><button class="btn btn-solid" type="submit">Send message</button><p id="form-status" class="form-status" role="status"></p></div>
 </form>
 </div>
-<aside class="aside-card rise d3"><h3>Prefer to reach me directly?</h3><p>Email <a href="mailto:{EMAIL}">{EMAIL}</a></p><p>Based in Kuala Lumpur, working with teams across North America, Europe and Southeast Asia.</p><a class="btn btn-solid" href="{WA}" rel="noopener">WhatsApp me</a><a class="btn" href="{LINKEDIN}" rel="noopener me" style="margin-top:10px">LinkedIn</a></aside>
+<aside class="aside-card rise d3"><h3>Prefer to reach me directly?</h3><p>Email <a href="mailto:{EMAIL}">{EMAIL}</a></p><p>Based in Toronto, working with teams across North America, Europe and Southeast Asia.</p><p>Call <a href="tel:+16475189514">+1 647 518 9514</a></p><a class="btn btn-solid" href="{WA}" rel="noopener">WhatsApp me</a><a class="btn" href="{LINKEDIN}" rel="noopener me" style="margin-top:10px">LinkedIn</a></aside>
 </div>
 </section>
 ''' + foot()
