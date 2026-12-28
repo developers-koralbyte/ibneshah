@@ -1,71 +1,116 @@
-(function(){
+(function () {
   var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-  // Header border on scroll and mobile menu
-  var header = document.querySelector('.site-header');
-  function onScroll(){ if (header) header.classList.toggle('scrolled', window.scrollY > 8); }
-  window.addEventListener('scroll', onScroll, { passive: true }); onScroll();
+  // Mobile menu
   var btn = document.querySelector('.menu-btn'), links = document.querySelector('.nav-links');
-  if (btn && links) btn.addEventListener('click', function(){
-    var open = links.classList.toggle('open'); btn.setAttribute('aria-expanded', open ? 'true' : 'false');
-  });
-
-  // Reveal on scroll
-  var els = document.querySelectorAll('.reveal');
-  if (reduce || !('IntersectionObserver' in window)) { els.forEach(function(el){ el.classList.add('in'); }); }
-  else {
-    var io = new IntersectionObserver(function(entries){
-      entries.forEach(function(e){ if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
-    }, { threshold: 0.12 });
-    els.forEach(function(el){ io.observe(el); });
+  if (btn && links) {
+    btn.addEventListener('click', function () {
+      var open = links.classList.toggle('open');
+      btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+    });
+    links.addEventListener('click', function (e) {
+      if (e.target.tagName === 'A') { links.classList.remove('open'); btn.setAttribute('aria-expanded', 'false'); }
+    });
   }
 
-  // Count up the hero numbers once
-  document.querySelectorAll('[data-count]').forEach(function(el){
+  // Stagger reveals that share a parent
+  var els = document.querySelectorAll('.reveal');
+  var seen = new Map();
+  els.forEach(function (el) {
+    var p = el.parentNode, n = seen.get(p) || 0;
+    el.style.setProperty('--i', Math.min(n, 6));
+    seen.set(p, n + 1);
+  });
+  if (reduce || !('IntersectionObserver' in window)) {
+    els.forEach(function (el) { el.classList.add('visible'); });
+  } else {
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) {
+        if (e.isIntersecting) { e.target.classList.add('visible'); io.unobserve(e.target); }
+      });
+    }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+    els.forEach(function (el) { io.observe(el); });
+  }
+
+  // Count up numbers when they come into view
+  function countUp(el) {
     var end = parseFloat(el.getAttribute('data-count')), pre = el.getAttribute('data-pre') || '', post = el.getAttribute('data-post') || '';
     if (reduce) { el.textContent = pre + end + post; return; }
-    var start = null, dur = 1400;
-    function step(t){ if (!start) start = t; var p = Math.min((t - start) / dur, 1); var v = Math.round(end * (1 - Math.pow(1 - p, 3))); el.textContent = pre + v + post; if (p < 1) requestAnimationFrame(step); }
-    el.textContent = pre + '0' + post; requestAnimationFrame(step);
-  });
+    var start = null, dur = 1500;
+    function step(t) {
+      if (!start) start = t;
+      var p = Math.min((t - start) / dur, 1), v = Math.round(end * (1 - Math.pow(1 - p, 3)));
+      el.textContent = pre + v + post;
+      if (p < 1) requestAnimationFrame(step);
+    }
+    el.textContent = pre + '0' + post;
+    requestAnimationFrame(step);
+  }
+  var counters = document.querySelectorAll('[data-count]');
+  if ('IntersectionObserver' in window) {
+    var co = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) { if (e.isIntersecting) { countUp(e.target); co.unobserve(e.target); } });
+    }, { threshold: 0.6 });
+    counters.forEach(function (el) { co.observe(el); });
+  }
 
-  // "Who I help" picker
-  var picks = document.querySelectorAll('.pick');
-  picks.forEach(function(p){
-    p.addEventListener('click', function(){
-      picks.forEach(function(x){ x.setAttribute('aria-selected', x === p ? 'true' : 'false'); x.tabIndex = x === p ? 0 : -1; });
-      document.querySelectorAll('.panel').forEach(function(panel){
-        var show = panel.id === p.getAttribute('aria-controls');
-        panel.hidden = !show;
-        if (show && !reduce) { panel.classList.remove('panel-enter'); void panel.offsetWidth; panel.classList.add('panel-enter'); }
-      });
+  // Reading progress bar and process rail
+  var bar = document.querySelector('.progress'), rail = document.querySelector('.process-rail');
+  var ticking = false;
+  function onScroll() {
+    var h = document.documentElement, max = h.scrollHeight - h.clientHeight;
+    if (bar) bar.style.setProperty('--p', max > 0 ? (h.scrollTop / max).toFixed(4) : 0);
+    if (rail) {
+      var r = rail.getBoundingClientRect(), vh = window.innerHeight;
+      var p = Math.min(Math.max((vh * 0.75 - r.top) / r.height, 0), 1);
+      rail.style.setProperty('--rail', p.toFixed(3));
+    }
+    ticking = false;
+  }
+  window.addEventListener('scroll', function () { if (!ticking) { ticking = true; requestAnimationFrame(onScroll); } }, { passive: true });
+  onScroll();
+
+  // Pause the marquee on hover
+  var track = document.querySelector('.marquee-track');
+  if (track) {
+    track.addEventListener('mouseenter', function () { track.style.animationPlayState = 'paused'; });
+    track.addEventListener('mouseleave', function () { track.style.animationPlayState = 'running'; });
+  }
+
+  // Contact form (Web3Forms, with reCAPTCHA)
+  var form = document.getElementById('contactForm');
+  if (form) {
+    var status = document.getElementById('formStatus'), submit = document.getElementById('submitBtn');
+    var thanks = document.getElementById('thankYou'), again = document.getElementById('sendAnother');
+    form.addEventListener('submit', async function (e) {
+      e.preventDefault();
+      var captcha = window.grecaptcha ? window.grecaptcha.getResponse() : '';
+      if (window.grecaptcha && !captcha) {
+        status.textContent = 'Please tick the "I am not a robot" box before sending.';
+        status.className = 'form-status error';
+        return;
+      }
+      submit.disabled = true; submit.textContent = 'Sending...';
+      status.className = 'form-status';
+      var data = Object.fromEntries(new FormData(form));
+      delete data['g-recaptcha-response'];
+      try {
+        var res = await fetch('https://api.web3forms.com/submit', {
+          method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, body: JSON.stringify(data)
+        });
+        var out = await res.json();
+        if (out.success) { form.style.display = 'none'; thanks.classList.add('visible'); }
+        else throw new Error('failed');
+      } catch (err) {
+        status.textContent = 'The message did not send. Please try again, or email ca.ibneali88@yahoo.com.';
+        status.className = 'form-status error';
+        if (window.grecaptcha) window.grecaptcha.reset();
+      }
+      submit.disabled = false; submit.textContent = 'Send message';
     });
-    p.addEventListener('keydown', function(e){
-      var list = Array.prototype.slice.call(picks), i = list.indexOf(p);
-      if (e.key === 'ArrowDown' || e.key === 'ArrowRight') { e.preventDefault(); list[(i + 1) % list.length].focus(); list[(i + 1) % list.length].click(); }
-      if (e.key === 'ArrowUp' || e.key === 'ArrowLeft') { e.preventDefault(); list[(i - 1 + list.length) % list.length].focus(); list[(i - 1 + list.length) % list.length].click(); }
+    if (again) again.addEventListener('click', function () {
+      form.reset(); if (window.grecaptcha) window.grecaptcha.reset();
+      thanks.classList.remove('visible'); form.style.display = 'block'; status.className = 'form-status';
     });
-  });
-
-  // Pause the marquee when motion is reduced
-  var track = document.querySelector('.track');
-  var mq = window.matchMedia('(prefers-reduced-motion: reduce)');
-  function motion(){ if (track) track.style.animationPlayState = mq.matches ? 'paused' : 'running'; }
-  motion(); if (mq.addEventListener) mq.addEventListener('change', motion);
-
-  // Contact form, posts to Web3Forms
-  var form = document.getElementById('contact-form');
-  if (form) form.addEventListener('submit', function(e){
-    e.preventDefault();
-    var status = document.getElementById('form-status'), b = form.querySelector('button[type="submit"]');
-    b.disabled = true; status.textContent = 'Sending...'; status.className = 'form-status';
-    fetch(form.action, { method: 'POST', headers: { 'Accept': 'application/json' }, body: new FormData(form) })
-      .then(function(r){ return r.json(); })
-      .then(function(d){
-        if (d.success) { status.textContent = 'Thank you. I have your message and will reply within one business day.'; status.className = 'form-status ok'; form.reset(); }
-        else { status.textContent = 'That did not send. Please try again or email me directly.'; status.className = 'form-status err'; }
-        b.disabled = false;
-      })
-      .catch(function(){ status.textContent = 'That did not send. Please try again or email me directly.'; status.className = 'form-status err'; b.disabled = false; });
-  });
+  }
 })();
