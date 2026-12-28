@@ -15,6 +15,8 @@ LINKEDIN = 'https://www.linkedin.com/in/ibneshah'
 W3F_KEY = 'fadf68e3-fb60-47f9-8ebd-bc38d1a28099'
 KORAL_LENDING = 'https://www.koraladvisory.com/koral-advisory-news-malaysia-lending-fintech-compliance.html'
 e = lambda s: html.escape(s, quote=True)
+U = 'https://images.unsplash.com/photo-{}?auto=format&fit=crop&q=80&w={}'
+img = lambda pid, w=1200: U.format(pid, w)
 
 NAV = [('/#who', 'Who I help'), ('/fractional-cfo-canada', 'Fractional CFO Canada'), ('/lending-fintech-cfo-malaysia', 'Lending and fintech'), ('/#pricing', 'Pricing'), ('/#faq', 'FAQ')]
 PAGES_FOOT = [('/fractional-cfo-canada', 'Fractional CFO in Toronto and Canada'), ('/fractional-cfo-malaysia', 'Fractional CFO in Malaysia'), ('/fractional-cfo-dtc-ecommerce', 'CFO for DTC and e-commerce brands'), ('/lending-fintech-cfo-malaysia', 'CFO for lenders and fintech'), ('/southeast-asia-expansion-cfo', 'Finance for Southeast Asia expansion')]
@@ -122,22 +124,22 @@ def cta_block(h, p):
 
 # ---------------- Homepage ----------------
 WHO = [
-    ('dtc', 'DTC and beauty brands', 'Shopify, Amazon, retail and wholesale', 'Clean books and real margins for consumer brands',
+    ('dtc', '1587293852726-70cdb56c2866', 'Warehouse shelves stocked with e-commerce orders', 'DTC and beauty brands', 'Shopify, Amazon, retail and wholesale', 'Clean books and real margins for consumer brands',
      'I have run finance for consumer brands selling through Shopify, Amazon and retail at the same time. The work is usually the same: close faster, see true contribution margin by channel, and get inventory right before it eats the cash.',
      ['Cut the close at Poo Pourri from 22 days to 7 in three months', 'Rebuilt the Solawave model that supported a $6M raise', 'Led a NetSuite rollout and brought finance in-house'], '/fractional-cfo-dtc-ecommerce', 'CFO for DTC brands'),
-    ('lending', 'Lenders and fintech', 'Moneylenders and digital lending in Malaysia', 'Finance for licensed lenders scaling in Malaysia',
+    ('lending', '1590283603385-17ffb3a7f29f', 'Financial charts on a screen used in loan book reporting', 'Lenders and fintech', 'Moneylenders and digital lending in Malaysia', 'Finance for licensed lenders scaling in Malaysia',
      'I run finance for a licensed lender in Kuala Lumpur today. Lending finance is its own discipline: provisioning under MFRS 9, loan book reporting funders actually trust, and covenants you never want to discover you breached.',
      ['MFRS 9 expected credit loss models for small-ticket loans', 'Loan book, collections and vintage reporting', 'Funding lines, covenants and regulator-ready records'], '/lending-fintech-cfo-malaysia', 'CFO for lenders'),
-    ('gaming', 'Gaming and creator companies', 'Studios, esports and media', 'Finance that understands how games and creators earn',
+    ('gaming', '1542751371-adc38448a05e', 'Gamers playing in an esports arena', 'Gaming and creator companies', 'Studios, esports and media', 'Finance that understands how games and creators earn',
      'I was Head of Finance at a games studio with credits on Street Fighter, Final Fantasy and Cyberpunk, and CFO for Southeast Asia at Galaxy Racer. Milestone billing, IP across borders and brand partnerships are familiar ground.',
      ['Cut costs 34 percent and the close from 25 days to 9 at a AAA studio', 'Ran the regional CFO seat at Galaxy Racer', 'Partner reporting for global brands and platforms'], '/contact', 'Talk about your studio'),
-    ('saas', 'SaaS and services', 'Subscription and implementation revenue', 'Metrics that tell the truth about a SaaS business',
+    ('saas', '1551288049-bebda4e38f71', 'SaaS revenue dashboard on a laptop', 'SaaS and services', 'Subscription and implementation revenue', 'Metrics that tell the truth about a SaaS business',
      'I have been CFO across SaaS and technology entities in the US and Canada. Revenue recognition under IFRS 15 and ASC 606, blended subscription and services models, and SR and ED claims.',
      ['Revenue recognition that survives an audit', 'Unit economics and cohort reporting', 'Multi-entity operations across the US and Canada'], '/contact', 'Talk about your business'),
-    ('sea', 'Groups entering Southeast Asia', 'Malaysia, Singapore, Indonesia and beyond', 'One set of numbers across every entity',
+    ('sea', '1566914447826-bf04e54bf1be', 'Kuala Lumpur skyline at dusk', 'Groups entering Southeast Asia', 'Malaysia, Singapore, Indonesia and beyond', 'One set of numbers across every entity',
      'As Interim Group CFO at StyleDoubler I run finance across seven entities in six countries. Entity structure, intercompany, consolidation and local compliance, without five different versions of the truth.',
      ['Entity structuring across six Southeast Asian markets', 'Group consolidation and intercompany', 'Malaysia Digital (MDEC) status and Residence Pass Talent'], '/southeast-asia-expansion-cfo', 'Expanding into the region'),
-    ('raise', 'Founders preparing to raise', 'Equity and debt, seed to growth', 'Numbers that hold up in a data room',
+    ('raise', '1556761175-5973dc0f32e7', 'Founder presenting to investors', 'Founders preparing to raise', 'Equity and debt, seed to growth', 'Numbers that hold up in a data room',
      'I have supported more than $29M in equity and debt raises. The model, the data room and the story behind the numbers need to agree with each other, and with what the investor finds in diligence.',
      ['Financial model build and stress testing', 'Data room and diligence support', 'Debt and unsecured financing, including a $16M facility'], '/contact', 'Plan your raise'),
 ]
@@ -157,8 +159,8 @@ HOME_FAQ = [
 ]
 
 def home():
-    tabs = ''.join(f'<button class="pick" role="tab" id="t-{k}" aria-controls="p-{k}" aria-selected="{"true" if i == 0 else "false"}" tabindex="{0 if i == 0 else -1}"><span><strong>{e(l)}</strong><small>{e(s)}</small></span><i aria-hidden="true">&rsaquo;</i></button>' for i, (k, l, s, *_r) in enumerate(WHO))
-    panels = ''.join(f'<div class="panel" role="tabpanel" id="p-{k}" aria-labelledby="t-{k}"{"" if i == 0 else " hidden"}><h3>{e(h)}</h3><p>{e(p)}</p><ul>{"".join("<li>%s</li>" % e(b) for b in bl)}</ul><a class="btn btn-light" href="{u}">{e(c)}</a></div>' for i, (k, l, s, h, p, bl, u, c) in enumerate(WHO))
+    tabs = ''.join(f'<button class="pick" role="tab" id="t-{k}" aria-controls="p-{k}" aria-selected="{"true" if i == 0 else "false"}" tabindex="{0 if i == 0 else -1}"><span><strong>{e(l)}</strong><small>{e(s)}</small></span><i aria-hidden="true">&rsaquo;</i></button>' for i, (k, _pid, _alt, l, s, *_r) in enumerate(WHO))
+    panels = ''.join(f'<div class="panel" role="tabpanel" id="p-{k}" aria-labelledby="t-{k}"{"" if i == 0 else " hidden"}><img class="panel-img" src="{img(pid, 900)}" alt="{e(alt)}" loading="lazy" width="900" height="300"><h3>{e(h)}</h3><p>{e(p)}</p><ul>{"".join("<li>%s</li>" % e(b) for b in bl)}</ul><a class="btn btn-light" href="{u}">{e(c)}</a></div>' for i, (k, pid, alt, l, s, h, p, bl, u, c) in enumerate(WHO))
     tiers = ''.join(f'<div class="card tier reveal{" featured" if f else ""}">{"<span class=badge>Most chosen</span>" if f else ""}<h3>{e(n)}</h3><p class="price">{e(p)} <small>{e(per)}</small></p><ul>{"".join("<li>%s</li>" % e(x) for x in items)}</ul><a class="btn{" btn-solid" if f else ""}" href="/contact">Start with a call</a></div>' for n, p, per, items, f in TIERS)
     names = ['Poo Pourri', 'Solawave', 'GKHair', 'StyleDoubler', 'Galaxy Racer', 'Streamline Media Group', 'FAHM Technology Partners', 'Rocket Internet', 'KPMG']
     track = ''.join('<span>%s</span>' % e(n) for n in names * 2)
@@ -259,6 +261,21 @@ def home():
 </div>
 </section>
 
+<section id="about">
+<div class="wrap">
+<div class="about-grid">
+<div class="about-photos reveal"><figure><img src="{img('1507992781348-310259076fe0', 900)}" alt="Toronto skyline with the CN Tower at sunset" loading="lazy" width="900" height="600"><figcaption>Toronto, my base</figcaption></figure><figure><img src="{img('1566914447826-bf04e54bf1be', 900)}" alt="Kuala Lumpur skyline with the Petronas Twin Towers" loading="lazy" width="900" height="600"><figcaption>Kuala Lumpur, about a decade of my career</figcaption></figure></div>
+<div class="prose reveal">
+<p class="kicker">About</p>
+<h2>A fractional CFO in Toronto with a career on three continents.</h2>
+<p>I am Syed Ibn-e-Ali, a triple qualified Chartered Accountant (CA, CPA UK and IPA Australia) and a fractional and interim CFO based in Toronto. I began at KPMG, working on audit, tax and advisory for listed companies, banks, regulators and international nonprofits.</p>
+<p>Since then I have led finance for consumer brands in the United States, technology and SaaS entities in the US and Canada, a AAA games studio, an esports group across Southeast Asia, and today a seven-entity group in six countries as Interim Group CFO at StyleDoubler. I also run finance for a licensed lender in Kuala Lumpur.</p>
+<p>I work with founders and boards who want one set of numbers they can trust, a finance team that closes on time and a CFO who has already done the hard thing at companies like theirs.</p>
+</div>
+</div>
+</div>
+</section>
+
 <section class="bg-paper">
 <div class="wrap">
 <p class="kicker reveal">Credentials</p>
@@ -286,7 +303,7 @@ def home():
 # ---------------- Landing pages ----------------
 LANDING = [
     {
-        'path': '/fractional-cfo-canada', 'file': 'fractional-cfo-canada.html', 'crumb': 'Fractional CFO in Toronto and Canada',
+        'path': '/fractional-cfo-canada', 'img': '1507992781348-310259076fe0', 'alt': 'Toronto skyline with the CN Tower, home base of a fractional CFO', 'file': 'fractional-cfo-canada.html', 'crumb': 'Fractional CFO in Toronto and Canada',
         'title': 'Fractional CFO in Toronto and Canada | Syed Ibn-e-Ali',
         'desc': 'Fractional and interim CFO in Toronto for Canadian and US companies. Board reporting, cash forecasting, fundraising, SR and ED claims and multi-entity finance. From $7,500 a month.',
         'kicker': 'Fractional CFO, Toronto', 'h1': 'Fractional CFO in Toronto, for Canadian companies growing faster than their finance team.',
@@ -296,6 +313,8 @@ LANDING = [
                 'As your fractional CFO I own that. I run the monthly reporting pack, the rolling cash forecast and board and investor reporting, and I make sure the finance team and systems are ready for the next stage.']),
             ('Experience on both sides of the border', ['I have been CFO across five SaaS and technology entities in the US and Canada at FAHM Technology Partners, covering SR and ED claims, US and Canadian tax compliance, and revenue recognition under IFRS 15 and ASC 606. I have also run finance for consumer brands in the US, including cutting the close at Poo Pourri from 22 days to 7 and supporting a $6M raise at Solawave.']),
             ('When it makes sense to hire one', ['You are raising equity or taking on debt and need numbers that survive diligence.', 'You operate entities in Canada and the US and consolidation takes weeks.', 'Your close takes more than ten working days.', 'You are about to hire your first controller and want the function set up properly.'], 'ul'),
+            ('Fractional CFO, controller or full-time CFO?', ['A controller makes sure the books are right. A CFO decides what the business does with them: how much cash to hold, when to raise, which customers and products actually make money, and what the board needs to see. Many Canadian companies between $5M and $50M in revenue need that judgement before they can justify a full-time CFO salary.', 'A fractional CFO fills that gap. You get the same senior thinking for a few days a month, and the engagement grows or shrinks with you. When you are ready for a full-time hire, I help you find and onboard them.']),
+            ('Industries I know well', ['SaaS and technology companies with subscription and services revenue.', 'Consumer and DTC brands selling through Shopify, Amazon and retail. See my page on <a href="/fractional-cfo-dtc-ecommerce">fractional CFO support for DTC and e-commerce brands</a>.', 'Lenders and fintech companies, including the lending business I run finance for today.', 'Gaming studios and creator businesses.'], 'ulraw'),
             ('What it costs', ['A fractional CFO engagement is $7,500 a month after a two-week diagnostic. Accounting and close starts at $2,500 a month and FP&A as a service is $4,500 a month. Engagements run for a 90-day minimum, then continue on 30 days notice.']),
         ],
         'faqs': [
@@ -306,7 +325,7 @@ LANDING = [
         'aside': ('Fractional CFO, from $7,500 a month', 'Starts with a two-week diagnostic. 90-day minimum, then 30 days notice.'),
     },
     {
-        'path': '/fractional-cfo-malaysia', 'file': 'fractional-cfo-malaysia.html', 'crumb': 'Fractional CFO in Malaysia',
+        'path': '/fractional-cfo-malaysia', 'img': '1566914447826-bf04e54bf1be', 'alt': 'Kuala Lumpur skyline with the Petronas Twin Towers', 'file': 'fractional-cfo-malaysia.html', 'crumb': 'Fractional CFO in Malaysia',
         'title': 'Fractional CFO in Malaysia | Syed Ibn-e-Ali',
         'desc': 'Fractional CFO for growing Malaysian and international companies. Board reporting, cash forecasting, fundraising and finance teams. From $7,500 a month.',
         'kicker': 'Fractional CFO for Malaysia', 'h1': 'Fractional CFO in Malaysia, for companies that have outgrown their bookkeeper.',
@@ -316,6 +335,8 @@ LANDING = [
                 'As your fractional CFO I take ownership of that. I run the monthly reporting pack, build and maintain the cash forecast, sit in board and investor meetings, and make sure the finance team and systems can handle the next stage. You get the judgement of a CFO with 16 years across three continents for a fraction of a full-time salary.']),
             ('When it makes sense to hire one', ['You are preparing to raise equity or take on debt and need numbers that will survive diligence.', 'You run more than one entity, in Malaysia or across the region, and the consolidation takes weeks.', 'Your close takes longer than ten working days, or management accounts arrive too late to be useful.', 'You are hiring your first finance manager and want someone senior to set up the function properly.'], 'ul'),
             ('Local knowledge that matters here', ['I have lived and worked in Kuala Lumpur for about a decade. I know how SST, LHDN e-invoicing and MFRS reporting affect the monthly close, how local banks assess a credit application, and what MDEC looks for in a Malaysia Digital status application. I sit on the MDEC Talent Expert Network as a committee member and judge, and I hold the Residence Pass Talent myself.']),
+            ('Fractional CFO versus outsourced accounting in Malaysia', ['Many Malaysian companies already pay an accounting firm for bookkeeping, SST returns and the statutory audit. That work matters, but it looks backwards. A fractional CFO looks forward: cash runway, pricing, funding, and what the board and investors need to make decisions.', 'I usually work alongside your existing firm. They keep the statutory books, and I own the management reporting, forecasts and financial strategy that sit on top.']),
+            ('Who I work with in Malaysia', ['I work with Malaysian founders preparing to raise, foreign groups using Kuala Lumpur as a regional base, and lenders and fintech companies. If you are in lending, see my page on <a href="/lending-fintech-cfo-malaysia">CFO support for moneylenders and fintech in Malaysia</a>. If you are expanding across the region, see <a href="/southeast-asia-expansion-cfo">finance for Southeast Asia expansion</a>.'], 'raw'),
             ('What it costs', ['A fractional CFO engagement is $7,500 a month after a two-week diagnostic. If you mainly need the books closed properly, accounting and close starts at $2,500 a month, and FP&A as a service is $4,500 a month. Engagements run for a 90-day minimum, then continue on 30 days notice.']),
         ],
         'faqs': [
@@ -327,7 +348,7 @@ LANDING = [
         'aside': ('Fractional CFO, from $7,500 a month', 'Starts with a two-week diagnostic. 90-day minimum, then 30 days notice.'),
     },
     {
-        'path': '/fractional-cfo-dtc-ecommerce', 'file': 'fractional-cfo-dtc-ecommerce.html', 'crumb': 'CFO for DTC and e-commerce brands',
+        'path': '/fractional-cfo-dtc-ecommerce', 'img': '1587293852726-70cdb56c2866', 'alt': 'Warehouse shelves stocked with DTC brand inventory', 'file': 'fractional-cfo-dtc-ecommerce.html', 'crumb': 'CFO for DTC and e-commerce brands',
         'title': 'Fractional CFO for DTC and E-commerce Brands | Syed Ibn-e-Ali',
         'desc': 'Fractional CFO for DTC, beauty and e-commerce brands selling on Shopify, Amazon and retail. Faster close, true contribution margin, inventory control and capital raises.',
         'kicker': 'DTC and e-commerce', 'h1': 'A fractional CFO for DTC brands that need real margins, not just revenue.',
@@ -335,6 +356,7 @@ LANDING = [
         'body': [
             ('The problems I usually walk into', ['Revenue looks healthy but nobody can say which channel makes money once returns, fees, freight and ad spend are counted.', 'Inventory in the ledger does not match the warehouse, the 3PL or Amazon.', 'The month-end close takes three weeks, so decisions are made on numbers that are already out of date.', 'A raise or a lender conversation is coming and the model does not hold together.'], 'ul'),
             ('What I have done for brands like yours', ['As Fractional Controller at Poo Pourri I cut the monthly close from 22 days to 7 in three months, by rebuilding accrual schedules, reconciliation workflows and cross-team deadlines. At Solawave I rebuilt the financial model from scratch, supported a $6M capital raise, led the NetSuite implementation and brought finance in-house for the first time. At GKHair I ran finance across five entities in four countries.']),
+            ('The numbers I put in front of DTC founders', ['Contribution margin by channel and by SKU, after returns, fees, freight and ad spend.', 'Customer acquisition cost and payback period by channel.', 'Inventory turns, aged stock and the cash tied up in it.', 'Cash conversion cycle across suppliers, 3PLs and marketplaces.', 'A rolling 13-week cash forecast that the team actually uses.'], 'ul'),
             ('How the engagement works', ['After a two-week diagnostic I join your team as fractional CFO. I own the monthly pack, contribution margin by channel and SKU, the 13-week cash forecast, inventory controls and your relationships with investors and lenders. I keep regular overlap with US and Canadian hours.']),
             ('Pricing', ['Fractional CFO is $7,500 a month. If the immediate need is the close, accounting and close starts at $2,500 a month. A standalone financial model for a raise is $9,000 one time, delivered in 6 to 10 weeks.']),
         ],
@@ -346,7 +368,7 @@ LANDING = [
         'aside': ('Talk about your brand', 'Tell me your channels and where the numbers feel off. I will tell you what I would fix first.'),
     },
     {
-        'path': '/lending-fintech-cfo-malaysia', 'file': 'lending-fintech-cfo-malaysia.html', 'crumb': 'CFO for lenders and fintech',
+        'path': '/lending-fintech-cfo-malaysia', 'img': '1590283603385-17ffb3a7f29f', 'alt': 'Financial charts used for loan book and credit reporting', 'file': 'lending-fintech-cfo-malaysia.html', 'crumb': 'CFO for lenders and fintech',
         'title': 'CFO for Moneylenders and Fintech in Malaysia | Syed Ibn-e-Ali',
         'desc': 'Interim and fractional CFO for licensed moneylenders and digital lenders in Malaysia. KPKT compliance, MFRS 9 expected credit loss, loan book reporting and funding covenants.',
         'kicker': 'Lending and fintech, Malaysia', 'h1': 'A CFO for lenders and fintech companies scaling in Malaysia.',
@@ -355,6 +377,7 @@ LANDING = [
             ('Why lending finance is different', ['In most companies, revenue and cash are the story. In a lender, the balance sheet is the business. How you provision for losses, how you report the loan book and how you manage your funding lines decide whether you can keep growing.', 'Small-ticket, high-volume lending makes this harder. Thousands of loans, short tenors and fast-moving arrears mean spreadsheets break quickly and auditors ask hard questions.']),
             ('What I take on', ['Moneylending licence compliance with KPKT: records, returns and the controls behind them.', 'MFRS 9 expected credit loss models that reflect how your loans actually perform, not a generic percentage.', 'Loan book reporting: disbursements, collections, arrears buckets and vintage curves.', 'Funding: lender packs, covenant tracking and the headroom conversation before it becomes urgent.', 'Readiness for the Consumer Credit Act 2025 as it is phased in.'], 'ul'),
             ('Further reading', ['I wrote about licensing, the consumer credit regime, MFRS 9 for small-ticket loan books and funder covenants in a longer article for Koral Advisory. <a href="%s" rel="noopener">Read the article on lending and fintech scaling into Malaysia</a>.' % KORAL_LENDING], 'raw'),
+            ('What funders and auditors expect to see', ['Funders of Malaysian lending businesses usually ask for the same core pack every month: portfolio size and growth, collections against schedule, arrears by bucket, write-offs and recoveries, provisioning coverage and covenant headroom. Auditors want to see that the MFRS 9 model is grounded in your own data and that its assumptions are reviewed.', 'I build that pack once, automate as much of it as your lending platform allows, and make sure the same numbers flow into the management accounts, the funder report and the audit file.']),
             ('Engagement and pricing', ['Interim or fractional CFO engagements start at $7,500 a month after a two-week diagnostic of your loan book, provisioning and reporting. A provisioning model or funder-ready financial model can also be scoped as a one-time project.']),
         ],
         'faqs': [
@@ -365,7 +388,7 @@ LANDING = [
         'aside': ('Scaling a lender?', 'Tell me about your book size, funding and where reporting hurts. A 30 minute call is enough to see what to fix first.'),
     },
     {
-        'path': '/southeast-asia-expansion-cfo', 'file': 'southeast-asia-expansion-cfo.html', 'crumb': 'Finance for Southeast Asia expansion',
+        'path': '/southeast-asia-expansion-cfo', 'img': '1679239108020-aca50acd5f00', 'alt': 'Jakarta skyline, one of the Southeast Asian markets groups expand into', 'file': 'southeast-asia-expansion-cfo.html', 'crumb': 'Finance for Southeast Asia expansion',
         'title': 'CFO for Companies Expanding into Southeast Asia | Syed Ibn-e-Ali',
         'desc': 'Group CFO support for companies entering Malaysia, Singapore, Indonesia, Thailand, Vietnam and the Philippines. Entity structure, consolidation, intercompany and local compliance.',
         'kicker': 'Southeast Asia expansion', 'h1': 'Expanding into Southeast Asia without losing control of the numbers.',
@@ -374,6 +397,7 @@ LANDING = [
             ('What goes wrong when groups expand', ['Each new country brings a new entity, a new bank, a new tax regime and often a new local accountant. Within a year there are five versions of the truth, intercompany balances that never agree and a consolidation that takes a month.']),
             ('What I set up', ['Entity structures that are investor-ready and tax-efficient across Malaysia, Singapore, Indonesia, Thailand, Vietnam and the Philippines.', 'One chart of accounts and close calendar across every entity.', 'Intercompany agreements, transfer pricing basics and monthly settlement.', 'Group consolidation and reporting in one currency for the board.', 'Local compliance owners in each country, managed against one calendar.'], 'ul'),
             ('Malaysia as a regional base', ['Many groups choose Kuala Lumpur as their regional base. I advise on Malaysia Digital (MDEC) status, Residence Pass Talent for key hires and setting up a Malaysian entity that can serve the region.']),
+            ('Choosing where to set up', ['Singapore is often the holding company location for investor reasons, Malaysia is a strong operating base with lower costs and Malaysia Digital incentives, and Indonesia, Vietnam, Thailand and the Philippines are usually entered for customers or talent. The right answer depends on your investors, customers and team, and on the running cost of each entity, which founders often underestimate.', 'If Malaysia is part of the plan, see my page on <a href="/fractional-cfo-malaysia">fractional CFO support in Malaysia</a>.'], 'raw'),
             ('Engagement and pricing', ['Group CFO support starts at $7,500 a month after a two-week diagnostic. Multi-country groups with several entities are quoted per project.']),
         ],
         'faqs': [
@@ -385,12 +409,21 @@ LANDING = [
     },
 ]
 
+def related(cur):
+    out = []
+    for q in LANDING:
+        if q['path'] == cur: continue
+        out.append('<a class="card related reveal" href="%s"><img src="%s" alt="%s" loading="lazy" width="600" height="360"><h3>%s</h3><p>%s</p></a>' % (q['path'], img(q['img'], 600), e(q['alt']), e(q['crumb']), e(q['lead'][:120].rsplit(' ', 1)[0] + '...')))
+    return ''.join(out)
+
 def landing(p):
     def block(item):
         h, paras, *kind = item
         kind = kind[0] if kind else 'p'
         if kind == 'ul':
             inner = '<ul>' + ''.join('<li>%s</li>' % e(x) for x in paras) + '</ul>'
+        elif kind == 'ulraw':
+            inner = '<ul>' + ''.join('<li>%s</li>' % x for x in paras) + '</ul>'
         elif kind == 'raw':
             inner = ''.join('<p>%s</p>' % x for x in paras)
         else:
@@ -401,12 +434,15 @@ def landing(p):
     a_h, a_p = p['aside']
     return head(p['title'], p['desc'], p['path'], [PERSON, article, crumbs_schema(p['crumb'], p['path']), faq_schema(p['faqs'])]) + f'''
 <section class="page-hero">
-<div class="wrap">
+<div class="wrap page-hero-grid">
+<div>
 <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> / {e(p['crumb'])}</nav>
 <p class="kicker rise">{e(p['kicker'])}</p>
-<h1 class="rise d1" style="max-width:900px">{e(p['h1'])}</h1>
+<h1 class="rise d1">{e(p['h1'])}</h1>
 <p class="lead rise d2" style="margin-top:20px">{e(p['lead'])}</p>
 <div class="hero-ctas rise d3"><a class="btn btn-solid" href="/contact">Book a 30 minute call</a><a class="btn" href="/#pricing">See pricing</a></div>
+</div>
+<figure class="hero-photo rise d2"><img src="{img(p['img'], 1100)}" alt="{e(p['alt'])}" width="1100" height="800" fetchpriority="high"></figure>
 </div>
 </section>
 <section style="padding-top:40px">
@@ -419,6 +455,12 @@ def landing(p):
 <div class="wrap">
 <h2 class="reveal" style="text-align:center">Common questions</h2>
 {faq_html(p['faqs'])}
+</div>
+</section>
+<section>
+<div class="wrap">
+<h2 class="reveal">Related services</h2>
+<div class="grid-4 mt">{related(p['path'])}</div>
 </div>
 </section>
 ''' + cta_block('Ready to talk it through?', 'A 30 minute call is enough to see what needs fixing first and whether I am the right fit.') + foot()
