@@ -2,7 +2,7 @@
 :root{
   --purple:#4A4580; --purple-dark:#332F6A; --purple-mid:#6B67A8; --purple-soft:#7E7AB8;
   --paper:#F8F7FD; --lavender:#EDEAF8; --line:#E2DFF2; --ink:#1A1830; --mid:#5E5B74; --white:#fff;
-  --serif:'Fraunces',Georgia,serif; --sans:'Manrope',system-ui,-apple-system,sans-serif;
+  --serif:'Plus Jakarta Sans',system-ui,-apple-system,sans-serif; --sans:'Plus Jakarta Sans',system-ui,-apple-system,sans-serif;
   --r:18px;
 }
 *{box-sizing:border-box;margin:0;padding:0}
@@ -232,12 +232,23 @@ section{padding:96px 0}
 }
 .tier .price{font-size:32px;white-space:nowrap}
 .form.card:hover,.aside-card:hover{transform:none;box-shadow:none}
-/* Type refinements for Fraunces and Manrope */
-h1,h2,h3,.brand,.stat b,.result b,.tier .price,.quote blockquote,.track span{font-variation-settings:"opsz" 96,"SOFT" 30;font-weight:600}
-h1{letter-spacing:-0.025em}
-h2{letter-spacing:-0.02em}
+/* Type: Plus Jakarta Sans, matching Koral Advisory */
+h1,h2,h3{font-weight:800}
+h1{letter-spacing:-0.035em;line-height:1.05}
+h2{letter-spacing:-0.025em}
+h3{letter-spacing:-0.01em}
+.brand{font-weight:800;letter-spacing:-0.02em}
+.stat b,.result b,.tier .price{font-weight:800;letter-spacing:-0.03em}
+.track span{font-weight:800;letter-spacing:-0.01em}
+.quote blockquote{font-weight:600;letter-spacing:-0.01em}
 body{font-size:17px}
-.kicker{letter-spacing:.01em}
+.koral-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:48px;align-items:center}
+@media(max-width:900px){.koral-grid{grid-template-columns:1fr}}
+.koral-tools{display:flex;flex-direction:column;gap:14px}
+.koral-tools .card{display:block;color:var(--ink);padding:22px 24px}
+.koral-tools .card h3{font-size:19px}
+.koral-tools .card p{margin-top:6px;font-size:15px}
+
 /* Photos */
 .panel-img{width:calc(100% + 72px);max-width:none;margin:-36px -36px 24px;height:190px;object-fit:cover;opacity:.92}
 .about-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:56px;align-items:center}

@@ -54,7 +54,7 @@ def head(title, desc, path, schema, og_title=None):
 <meta name="theme-color" content="#4A4580">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/css/site.css">
 {ld}</head>
 <body>
@@ -77,7 +77,7 @@ def foot():
 <div class="foot-grid">
 <div><a class="brand" href="/">Ibn-e-<span>Ali</span></a><p style="margin-top:12px;max-width:340px">Fractional and interim CFO for consumer brands, lenders and gaming companies working across borders. Based in Toronto, Canada, working with teams in North America, Europe and Southeast Asia.</p></div>
 <div><h4>Services</h4>{''.join('<a href="%s">%s</a>' % (h, e(t)) for h, t in PAGES_FOOT)}</div>
-<div><h4>On this site</h4><a href="/#who">Who I help</a><a href="/#results">Results</a><a href="/#pricing">Pricing</a><a href="/#faq">FAQ</a></div>
+<div><h4>On this site</h4><a href="/#who">Who I help</a><a href="/#results">Results</a><a href="/#pricing">Pricing</a><a href="/#faq">FAQ</a><a href="https://www.koraladvisory.com/" rel="noopener">Koral Advisory, my firm</a></div>
 <div><h4>Contact</h4><a href="/contact">Book a call</a><a href="mailto:{EMAIL}">{EMAIL}</a><a href="tel:+16475189514">+1 647 518 9514</a><a href="{WA}" rel="noopener">WhatsApp</a><a href="{LINKEDIN}" rel="noopener me">LinkedIn</a></div>
 </div>
 <div class="foot-bottom"><span>&copy; 2026 Syed Ibn-e-Ali. All rights reserved.</span><span>CA, CPA (UK), IPA Australia</span></div>
@@ -92,7 +92,7 @@ def foot():
 PERSON = {
     '@context': 'https://schema.org', '@type': 'Person', '@id': SITE + '/#person', 'telephone': '+1-647-518-9514', 'name': 'Syed Ibn-e-Ali', 'alternateName': 'Ibne Ali',
     'url': SITE + '/', 'image': SITE + '/assets/syed-photo.jpg', 'jobTitle': 'Fractional CFO', 'email': 'mailto:' + EMAIL,
-    'sameAs': [LINKEDIN], 'address': {'@type': 'PostalAddress', 'addressLocality': 'Toronto', 'addressRegion': 'ON', 'addressCountry': 'CA'},
+    'sameAs': [LINKEDIN], 'worksFor': {'@type': 'Organization', 'name': 'Koral Advisory', 'url': 'https://www.koraladvisory.com/'}, 'address': {'@type': 'PostalAddress', 'addressLocality': 'Toronto', 'addressRegion': 'ON', 'addressCountry': 'CA'},
     'hasCredential': ['Chartered Accountant (CA)', 'CPA (UK)', 'IPA Australia'],
     'award': 'Controller of the Year 2022, Coxociety and Digital CFO',
     'knowsAbout': ['Fractional CFO services', 'DTC and e-commerce finance', 'Lending and fintech finance', 'MFRS 9 expected credit loss', 'Multi-entity consolidation', 'Capital raising', 'Financial modelling', 'NetSuite implementation', 'Southeast Asia market entry'],
@@ -291,6 +291,22 @@ def home():
 </div>
 </section>
 
+<section class="bg-paper" id="koral">
+<div class="wrap koral-grid">
+<div class="reveal">
+<p class="kicker">Koral Advisory</p>
+<h2>Need company setup, accounting or compliance as well?</h2>
+<p class="lead" style="margin-top:16px">Koral Advisory is the firm I founded for the hands-on work: company registration, bookkeeping, tax filings, payroll and visas in Malaysia, Indonesia, the UAE, the US and Canada. Same standards, one team, and a fixed quote within one business day.</p>
+<div class="hero-ctas"><a class="btn btn-solid" href="https://www.koraladvisory.com/" rel="noopener">Visit Koral Advisory</a><a class="btn" href="https://www.koraladvisory.com/koral-advisory-readiness-check.html" rel="noopener">Take the free Readiness Check</a></div>
+</div>
+<div class="koral-tools reveal">
+<a class="card" href="https://www.koraladvisory.com/koral-advisory-tool-indonesia-company-structure.html" rel="noopener"><span class="tag">Indonesia</span><h3>Company Structure Finder</h3><p>PT PMA, local PT or representative office, in about 2 minutes.</p></a>
+<a class="card" href="https://www.koraladvisory.com/koral-advisory-tool-uae-setup-route.html" rel="noopener"><span class="tag">UAE</span><h3>Setup Route Finder</h3><p>Mainland, free zone or offshore, matched to how you trade.</p></a>
+<a class="card" href="https://www.koraladvisory.com/koral-advisory-tool-malaysia-pass-finder.html" rel="noopener"><span class="tag">Malaysia</span><h3>Pass Finder</h3><p>Employment Pass via MDEC, standard EP or RP-Talent, checked against published criteria.</p></a>
+</div>
+</div>
+</section>
+
 <section id="faq">
 <div class="wrap">
 <p class="kicker reveal" style="text-align:center">FAQ</p>
@@ -336,6 +352,7 @@ LANDING = [
             ('When it makes sense to hire one', ['You are preparing to raise equity or take on debt and need numbers that will survive diligence.', 'You run more than one entity, in Malaysia or across the region, and the consolidation takes weeks.', 'Your close takes longer than ten working days, or management accounts arrive too late to be useful.', 'You are hiring your first finance manager and want someone senior to set up the function properly.'], 'ul'),
             ('Local knowledge that matters here', ['I have lived and worked in Kuala Lumpur for about a decade. I know how SST, LHDN e-invoicing and MFRS reporting affect the monthly close, how local banks assess a credit application, and what MDEC looks for in a Malaysia Digital status application. I sit on the MDEC Talent Expert Network as a committee member and judge, and I hold the Residence Pass Talent myself.']),
             ('Fractional CFO versus outsourced accounting in Malaysia', ['Many Malaysian companies already pay an accounting firm for bookkeeping, SST returns and the statutory audit. That work matters, but it looks backwards. A fractional CFO looks forward: cash runway, pricing, funding, and what the board and investors need to make decisions.', 'I usually work alongside your existing firm. They keep the statutory books, and I own the management reporting, forecasts and financial strategy that sit on top.']),
+            ('If you also need the groundwork done', ['For company registration, bookkeeping, SST and tax filings, payroll and work passes, my firm <a href="https://www.koraladvisory.com/koralbyte-advisory-malaysia.html" rel="noopener">Koral Advisory handles Malaysia setup and compliance</a>, so the CFO work and the day to day accounting follow the same standards.'], 'raw'),
             ('Who I work with in Malaysia', ['I work with Malaysian founders preparing to raise, foreign groups using Kuala Lumpur as a regional base, and lenders and fintech companies. If you are in lending, see my page on <a href="/lending-fintech-cfo-malaysia">CFO support for moneylenders and fintech in Malaysia</a>. If you are expanding across the region, see <a href="/southeast-asia-expansion-cfo">finance for Southeast Asia expansion</a>.'], 'raw'),
             ('What it costs', ['A fractional CFO engagement is $7,500 a month after a two-week diagnostic. If you mainly need the books closed properly, accounting and close starts at $2,500 a month, and FP&A as a service is $4,500 a month. Engagements run for a 90-day minimum, then continue on 30 days notice.']),
         ],
@@ -397,7 +414,7 @@ LANDING = [
             ('What goes wrong when groups expand', ['Each new country brings a new entity, a new bank, a new tax regime and often a new local accountant. Within a year there are five versions of the truth, intercompany balances that never agree and a consolidation that takes a month.']),
             ('What I set up', ['Entity structures that are investor-ready and tax-efficient across Malaysia, Singapore, Indonesia, Thailand, Vietnam and the Philippines.', 'One chart of accounts and close calendar across every entity.', 'Intercompany agreements, transfer pricing basics and monthly settlement.', 'Group consolidation and reporting in one currency for the board.', 'Local compliance owners in each country, managed against one calendar.'], 'ul'),
             ('Malaysia as a regional base', ['Many groups choose Kuala Lumpur as their regional base. I advise on Malaysia Digital (MDEC) status, Residence Pass Talent for key hires and setting up a Malaysian entity that can serve the region.']),
-            ('Choosing where to set up', ['Singapore is often the holding company location for investor reasons, Malaysia is a strong operating base with lower costs and Malaysia Digital incentives, and Indonesia, Vietnam, Thailand and the Philippines are usually entered for customers or talent. The right answer depends on your investors, customers and team, and on the running cost of each entity, which founders often underestimate.', 'If Malaysia is part of the plan, see my page on <a href="/fractional-cfo-malaysia">fractional CFO support in Malaysia</a>.'], 'raw'),
+            ('Choosing where to set up', ['Singapore is often the holding company location for investor reasons, Malaysia is a strong operating base with lower costs and Malaysia Digital incentives, and Indonesia, Vietnam, Thailand and the Philippines are usually entered for customers or talent. The right answer depends on your investors, customers and team, and on the running cost of each entity, which founders often underestimate.', 'If Malaysia is part of the plan, see my page on <a href="/fractional-cfo-malaysia">fractional CFO support in Malaysia</a>. For the registrations, accounting and visas in each country, my firm <a href="https://www.koraladvisory.com/" rel="noopener">Koral Advisory</a> covers Malaysia, Indonesia, the UAE, the US and Canada.'], 'raw'),
             ('Engagement and pricing', ['Group CFO support starts at $7,500 a month after a two-week diagnostic. Multi-country groups with several entities are quoted per project.']),
         ],
         'faqs': [
