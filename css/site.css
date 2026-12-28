@@ -547,6 +547,7 @@ a.industry-card { text-decoration: none; color: inherit; }
 @keyframes kenburns { from { transform: scale(1.12); } to { transform: scale(1); } }
 .page-body { padding: 4.5rem 7vw; background: var(--white); }
 .page-body-grid { display: grid; grid-template-columns: minmax(0, 1fr) 320px; gap: 4rem; align-items: start; }
+.prose { max-width: 760px; }
 .prose h2 { font-size: 1.45rem; font-weight: 800; letter-spacing: -0.02em; color: var(--ink); margin: 2.4rem 0 0.9rem; line-height: 1.2; }
 .prose h2:first-child { margin-top: 0; }
 .prose p { font-size: 0.98rem; color: var(--mid); line-height: 1.85; margin-bottom: 1rem; }
