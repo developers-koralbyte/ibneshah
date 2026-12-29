@@ -678,3 +678,12 @@ nav.scrolled { padding-top: 0.7rem; padding-bottom: 0.7rem; box-shadow: 0 6px 24
   .nav-links > li > a::after { display: none; }
 }
 @media (hover: none), (pointer: coarse) { .cursor-ring, .cursor-dot { display: none; } }
+
+/* Keep content to a comfortable width on very wide screens */
+.hero, .section, .industries-section, .services-section, .proof-section, .process-section, .about-section, .lending-section,
+.testimonial-section, .koral-section, .markets-section, .faq-section, .cta-section, .page-hero, .page-body, .related-section, .contact-wrap, footer {
+  padding-left: max(7vw, calc((100% - 1240px) / 2)); padding-right: max(7vw, calc((100% - 1240px) / 2));
+}
+nav { padding-left: max(5vw, calc((100% - 1300px) / 2)); padding-right: max(5vw, calc((100% - 1300px) / 2)); }
+.hero { grid-template-columns: 1fr 340px; }
+@media (max-width: 1000px) { .hero { grid-template-columns: 1fr; } }
