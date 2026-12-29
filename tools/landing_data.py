@@ -2,6 +2,27 @@ KORAL_LENDING = 'https://www.koraladvisory.com/koral-advisory-news-malaysia-lend
 
 LANDING = [
     {
+        'path': '/interim-cfo', 'img': '1551288049-bebda4e38f71', 'alt': 'Finance dashboard reviewed by an interim CFO', 'file': 'interim-cfo.html', 'crumb': 'Interim CFO',
+        'title': 'Interim CFO in Toronto and Worldwide | Syed Ibn-e-Ali',
+        'desc': 'Interim CFO cover for a CFO departure, a raise, an audit or a turnaround. Toronto based, available to companies in Canada, the US, Europe and Southeast Asia within two weeks.',
+        'kicker': 'Interim CFO', 'h1': 'An interim CFO who can start within two weeks and take the seat from day one.',
+        'lead': 'When your CFO leaves, a raise is underway or the audit is at risk, you need someone senior who has already sat in the chair. I step in, steady the numbers and hand over a stronger function.',
+        'body': [
+            ('When companies call me', ['Your CFO or finance head has left and the board needs continuity now.', 'A raise, refinancing or sale process has started and the numbers need to hold up in diligence.', 'The audit is late or at risk, or the close has slipped past three weeks.', 'The business is entering a new country and group reporting has broken down.', 'Cash is tight and you need a 13-week forecast and a plan the lenders believe.'], 'ul'),
+            ('The first 30 days', ['In the first week I meet the team, the auditors and your key lenders or investors, and take control of cash. By the end of the second week you have a written view of what is working, what is not and what I will fix first.', 'By day 30 the close calendar, the cash forecast and the board pack are running on a rhythm that someone else can keep running after I leave.']),
+            ('What I have done in the seat', ['I have run finance across seven legal entities in six countries for an investor-backed group, held the regional CFO seat for an esports and gaming group in Southeast Asia, and stepped into consumer brands where the close took three weeks and left it at seven days. I have supported more than $29M in equity and debt along the way.']),
+            ('Interim or fractional?', ['An interim CFO works close to full time for a defined period, usually three to nine months, to cover a gap or carry a specific project. A fractional CFO works part time on an ongoing basis. Many engagements start as interim and settle into fractional once the function is stable. See my page on <a href="/fractional-cfo-canada">fractional CFO support in Toronto and Canada</a>.'], 'raw'),
+            ('Handover, not dependency', ['Every interim engagement ends with a handover: documented processes, a finance team that knows its calendar, and help hiring your permanent CFO or controller if you need one.']),
+            ('Engagement and pricing', ['Interim CFO cover is quoted per engagement based on time commitment and scope. Fractional CFO support starts at $7,500 a month. Both begin with a short diagnostic so the plan is clear before you commit.']),
+        ],
+        'faqs': [
+            ('How quickly can an interim CFO start?', 'Usually within two weeks of our first call, sooner when the situation is urgent.'),
+            ('How long does an interim CFO engagement last?', 'Most run three to nine months. The goal is a stable function and a clean handover to a permanent hire or to ongoing fractional support.'),
+            ('Do you work on site?', 'I am based in Toronto and work on site in the Toronto area when it helps. For companies elsewhere, the day to day work runs remotely, with travel for board meetings, audits and key sessions.'),
+        ],
+        'aside': ('Need cover quickly?', 'Tell me what has changed and by when you need someone in the seat. I reply within one business day.'),
+    },
+    {
         'path': '/fractional-cfo-canada', 'img': '1507992781348-310259076fe0', 'alt': 'Toronto skyline with the CN Tower, home base of a fractional CFO', 'file': 'fractional-cfo-canada.html', 'crumb': 'Fractional CFO in Toronto and Canada',
         'title': 'Fractional CFO in Toronto and Canada | Syed Ibn-e-Ali',
         'desc': 'Fractional and interim CFO in Toronto for Canadian and US companies. Board reporting, cash forecasting, fundraising, SR and ED claims and multi-entity finance. From $7,500 a month.',
@@ -10,7 +31,7 @@ LANDING = [
         'body': [
             ('What I take off your plate', ['Most growing companies in Canada reach a point where the bookkeeper or outside accountant keeps the ledger current, but nobody owns the numbers the board, the bank and investors rely on. Month-end runs late, the cash forecast is a guess and every investor conversation starts with a scramble.',
                 'As your fractional CFO I own that. I run the monthly reporting pack, the rolling cash forecast and board and investor reporting, and I make sure the finance team and systems are ready for the next stage.']),
-            ('Experience on both sides of the border', ['I have been CFO across five SaaS and technology entities in the US and Canada at FAHM Technology Partners, covering SR and ED claims, US and Canadian tax compliance, and revenue recognition under IFRS 15 and ASC 606. I have also run finance for consumer brands in the US, including cutting the close at Poo Pourri from 22 days to 7 and supporting a $6M raise at Solawave.']),
+            ('Experience on both sides of the border', ['I have been CFO across five SaaS and technology entities in the US and Canada, covering SR and ED claims, US and Canadian tax compliance, and revenue recognition under IFRS 15 and ASC 606. I have also run finance for consumer brands in the US, including cutting a monthly close from 22 days to 7 and rebuilding the model behind a successful capital raise.']),
             ('When it makes sense to hire one', ['You are raising equity or taking on debt and need numbers that survive diligence.', 'You operate entities in Canada and the US and consolidation takes weeks.', 'Your close takes more than ten working days.', 'You are about to hire your first controller and want the function set up properly.'], 'ul'),
             ('Fractional CFO, controller or full-time CFO?', ['A controller makes sure the books are right. A CFO decides what the business does with them: how much cash to hold, when to raise, which customers and products actually make money, and what the board needs to see. Many Canadian companies between $5M and $50M in revenue need that judgement before they can justify a full-time CFO salary.', 'A fractional CFO fills that gap. You get the same senior thinking for a few days a month, and the engagement grows or shrinks with you. When you are ready for a full-time hire, I help you find and onboard them.']),
             ('Industries I know well', ['SaaS and technology companies with subscription and services revenue.', 'Consumer and DTC brands selling through Shopify, Amazon and retail. See my page on <a href="/fractional-cfo-dtc-ecommerce">fractional CFO support for DTC and e-commerce brands</a>.', 'Lenders and fintech companies, including the lending business I run finance for today.', 'Gaming studios and creator businesses.'], 'ulraw'),
@@ -55,7 +76,7 @@ LANDING = [
         'lead': 'I have run finance for consumer brands in the United States and Canada, selling through Shopify, Amazon, wholesale and retail at the same time.',
         'body': [
             ('The problems I usually walk into', ['Revenue looks healthy but nobody can say which channel makes money once returns, fees, freight and ad spend are counted.', 'Inventory in the ledger does not match the warehouse, the 3PL or Amazon.', 'The month-end close takes three weeks, so decisions are made on numbers that are already out of date.', 'A raise or a lender conversation is coming and the model does not hold together.'], 'ul'),
-            ('What I have done for brands like yours', ['As Fractional Controller at Poo Pourri I cut the monthly close from 22 days to 7 in three months, by rebuilding accrual schedules, reconciliation workflows and cross-team deadlines. At Solawave I rebuilt the financial model from scratch, supported a $6M capital raise, led the NetSuite implementation and brought finance in-house for the first time. At GKHair I ran finance across five entities in four countries.']),
+            ('What I have done for brands like yours', ['For one US consumer brand I cut the monthly close from 22 days to 7 in three months, by rebuilding accrual schedules, reconciliation workflows and deadlines across teams. For another I rebuilt the financial model from scratch, supported a $6M capital raise, led the NetSuite implementation and brought finance in-house for the first time. I have also run finance for a beauty group across five entities in four countries.']),
             ('The numbers I put in front of DTC founders', ['Contribution margin by channel and by SKU, after returns, fees, freight and ad spend.', 'Customer acquisition cost and payback period by channel.', 'Inventory turns, aged stock and the cash tied up in it.', 'Cash conversion cycle across suppliers, 3PLs and marketplaces.', 'A rolling 13-week cash forecast that the team actually uses.'], 'ul'),
             ('How the engagement works', ['After a two-week diagnostic I join your team as fractional CFO. I own the monthly pack, contribution margin by channel and SKU, the 13-week cash forecast, inventory controls and your relationships with investors and lenders. I keep regular overlap with US and Canadian hours.']),
             ('Pricing', ['Fractional CFO is $7,500 a month. If the immediate need is the close, accounting and close starts at $2,500 a month. A standalone financial model for a raise is $9,000 one time, delivered in 6 to 10 weeks.']),
@@ -63,7 +84,7 @@ LANDING = [
         'faqs': [
             ('Do you work with Shopify and Amazon sellers?', 'Yes. I reconcile Shopify, Amazon Seller Central, payment processors and 3PL data into one set of books, so margin by channel is something you can trust.'),
             ('Which ERP and accounting systems do you use?', 'NetSuite, QuickBooks, Xero and Zoho. I have led a NetSuite implementation as project lead and set up charts of accounts and policies for product businesses.'),
-            ('Can you help us raise or refinance?', 'Yes. I have supported more than $29M in equity and debt, including a $6M raise for a beauty brand in Los Angeles and $16M in unsecured financing for a consumer brand in Dallas.'),
+            ('Can you help us raise or refinance?', 'Yes. I have supported more than $29M in equity and debt, including a $6M equity raise for a beauty brand and $16M in unsecured financing for a consumer brand.'),
         ],
         'aside': ('Talk about your brand', 'Tell me your channels and where the numbers feel off. I will tell you what I would fix first.'),
     },
@@ -92,7 +113,7 @@ LANDING = [
         'title': 'CFO for Companies Expanding into Southeast Asia | Syed Ibn-e-Ali',
         'desc': 'Group CFO support for companies entering Malaysia, Singapore, Indonesia, Thailand, Vietnam and the Philippines. Entity structure, consolidation, intercompany and local compliance.',
         'kicker': 'Southeast Asia expansion', 'h1': 'Expanding into Southeast Asia without losing control of the numbers.',
-        'lead': 'As Interim Group CFO at StyleDoubler I run finance across seven entities in six countries. I help groups set up and run the region properly from day one.',
+        'lead': 'As an interim group CFO I run finance across seven entities in six countries today. I help groups set up and run the region properly from day one.',
         'body': [
             ('What goes wrong when groups expand', ['Each new country brings a new entity, a new bank, a new tax regime and often a new local accountant. Within a year there are five versions of the truth, intercompany balances that never agree and a consolidation that takes a month.']),
             ('What I set up', ['Entity structures that are investor-ready and tax-efficient across Malaysia, Singapore, Indonesia, Thailand, Vietnam and the Philippines.', 'One chart of accounts and close calendar across every entity.', 'Intercompany agreements, transfer pricing basics and monthly settlement.', 'Group consolidation and reporting in one currency for the board.', 'Local compliance owners in each country, managed against one calendar.'], 'ul'),
