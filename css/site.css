@@ -687,3 +687,4 @@ nav.scrolled { padding-top: 0.7rem; padding-bottom: 0.7rem; box-shadow: 0 6px 24
 nav { padding-left: max(5vw, calc((100% - 1300px) / 2)); padding-right: max(5vw, calc((100% - 1300px) / 2)); }
 .hero { grid-template-columns: 1fr 340px; }
 @media (max-width: 1000px) { .hero { grid-template-columns: 1fr; } }
+.faq { text-align: left; }
